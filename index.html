@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Небосвод — атлас облаков</title>
+    <meta
+      name="description"
+      content="Как различать десять основных родов облаков по форме, высоте и цвету. Атлас с фотографиями и коротким тестом."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="cloud" viewBox="0 0 40 32">
+        <path d="M11 28a9 9 0 0 1-1-18 11 11 0 0 1 21 3 7.5 7.5 0 0 1 0 15Z" />
+        <path d="M24 16a8 8 0 0 1 7-3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+    </svg>
+    <main>
+      <section class="hero">
+        <img class="sky" src="assets/sky.webp" alt="" fetchpriority="high" />
+        <div class="wrap">
+          <header>
+            <a class="brand" href="#top"
+              ><svg><use href="#cloud" /></svg>Небосвод</a
+            >
+            <nav id="nav">
+              <a href="#atlas">Виды облаков</a
+              ><a href="#formation">Как образуются</a
+              ><a href="#facts">Интересные факты</a>
+            </nav>
+            <button class="test">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"
+                />
+                <rect x="9" y="2" width="6" height="5" rx="1" />
+                <path d="m8.5 14 2.5 2.5 5-5" /></svg
+              >Пройти тест
+            </button>
+            <button
+              class="menu"
+              aria-label="Меню"
+              aria-expanded="false"
+              aria-controls="nav"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M2 6h20M2 12h20M2 18h20" />
+              </svg>
+            </button>
+          </header>
+          <div class="intro">
+            <div class="eyebrow">Путеводитель по небу</div>
+            <h1>Облака</h1>
+            <p>
+              Узнайте, какие бывают облака, как они образуются и&nbsp;что могут
+              рассказать о&nbsp;погоде.
+            </p>
+            <a class="primary" href="#atlas"
+              >Изучить облака <svg><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="slider">
+            <div aria-live="polite"><b>Кучевые</b><span>Cumulus</span></div>
+            <button aria-label="Предыдущее фото">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button aria-label="Следующее фото">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="atlas">
+        <div class="bar">
+          <h2>Виды облаков</h2>
+          <div class="filters" role="group" aria-label="Ярус облаков">
+            <button aria-pressed="true">Все</button
+            ><button aria-pressed="false">Верхний ярус</button
+            ><button aria-pressed="false">Средний ярус</button
+            ><button aria-pressed="false">Нижний ярус</button
+            ><button aria-pressed="false">Вертикальные</button>
+          </div>
+        </div>
+        <div class="grid" aria-live="polite"></div>
+        <p class="note">
+          Указана примерная высота основания облаков в умеренных широтах. Облака
+          вертикального развития могут пересекать несколько ярусов.
+        </p>
+      </section>
+      <section id="formation">
+        <div class="wrap block split">
+          <img
+            src="assets/day.webp"
+            alt="Белые облака на фоне голубого неба"
+            loading="lazy"
+          />
+          <div>
+            <h2>Как образуются облака?</h2>
+            <h3>01. Вода испаряется</h3>
+            <p>
+              Солнце нагревает океаны, реки и почву. Часть воды превращается в
+              невидимый водяной пар.
+            </p>
+            <h3>02. Воздух остывает</h3>
+            <p>
+              Тёплый влажный воздух поднимается. С высотой давление падает,
+              воздух расширяется и охлаждается.
+            </p>
+            <h3>03. Появляется облако</h3>
+            <p>
+              Когда воздух насыщается влагой, пар конденсируется на мельчайших
+              частицах пыли и соли. Миллионы капелек рассеивают свет, и мы видим
+              облако. На холоде в нём могут образоваться и кристаллики льда.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="facts" class="wrap block">
+        <h2>Интересные факты</h2>
+        <details>
+          <summary>Сколько весит облако?</summary>
+          <p>
+            В кубическом метре кучевого облака может быть полграмма жидкой воды.
+            В облаке объёмом один кубический километр это уже 500 тонн —
+            примерно столько весят сто слонов.
+          </p>
+        </details>
+        <details>
+          <summary>Почему облака не падают?</summary>
+          <p>
+            Крошечные капли опускаются очень медленно, и даже слабый восходящий
+            поток воздуха может удерживать их в небе. Когда капли сливаются и
+            становятся крупнее, они могут выпасть дождём.
+          </p>
+        </details>
+        <details>
+          <summary>Почему тучи снизу тёмные?</summary>
+          <p>
+            В толще облака свет многократно меняет направление, встречая капли
+            воды. Большая его часть уходит обратно вверх, а до основания доходит
+            мало света. С самолёта та же туча может выглядеть ослепительно
+            белой.
+          </p>
+        </details>
+        <details>
+          <summary>Можно ли оказаться внутри облака?</summary>
+          <p>
+            Да, достаточно прогуляться в тумане. Это скопление мельчайших
+            капелек воды или кристалликов льда прямо у поверхности земли.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"
+        ><svg><use href="#cloud" /></svg>Небосвод</a
+      ><a href="https://cloudatlas.wmo.int/ru/home.html"
+        >Международный атлас облаков ↗</a
+      ><a href="https://www.noaa.gov/jetstream/clouds/ten-basic-clouds"
+        >Фото атласа: NOAA ↗</a
+      >
+    </footer>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="Закрыть">×</button></form>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
